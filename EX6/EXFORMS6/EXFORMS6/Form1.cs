@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EXFORMS6
+{
+    public partial class Form1 : Form
+    {
+        ulong num = 0;
+        ulong total = 1;
+
+        Label res = new Label();
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            res.AutoSize = true;
+            textBox1.Focus();
+            textBox1.BackColor = Color.Yellow;
+        }
+        private void Fator()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(textBox1.Text) || num < 0)
+                {
+                    MessageBox.Show("O número não pode ser abaixo de 0", "Erro de 0", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Recomecar();
+                }
+                else
+                {
+                    num = Convert.ToUInt32(textBox1.Text);
+                    textBox1.Focus();
+
+                    for (uint i = 1; i <= num; i++)
+                    {
+                        total *= i;
+                    }
+
+                    res.Text = $"O fatorial de {num} é: {total}";
+                    tableLayoutPanel1.Controls.Add(res);
+
+                    button1.Visible = true;
+                    panel1.Location = new Point(48, 162);
+                }
+            }
+            catch
+            {
+                MessageBox.Show("Erro ao calcular!", "Número invalido", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Recomecar();
+            }
+        }
+        private void Recomecar()
+        {
+            num = 0;
+            total = 0;
+
+            res.Text = "";
+            tableLayoutPanel1.Controls.Add(res);
+
+            button1.Visible = false;
+
+            textBox1.Clear();
+            textBox1.Focus();
+
+            panel1.Location = new Point(177, 160);
+        }
+
+        private void label3_Click(object sender, EventArgs e) { }
+
+        private void textBox1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                Fator();
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Recomecar();
+        }
+
+        private void textBox1_Click(object sender, EventArgs e)
+        {
+            textBox1.BackColor = Color.Yellow;
+        }
+    }
+}

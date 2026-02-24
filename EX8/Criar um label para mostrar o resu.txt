@@ -1,0 +1,32 @@
+            // Criar um label para mostrar o resultado
+            Label lblResultado = new Label();
+            lblResultado.AutoSize = true;
+            lblResultado.Font = new System.Drawing.Font("Arial", 12);
+            lblResultado.Location = new System.Drawing.Point(20, 30);
+
+            // Calcular a série de Fibonacci
+            int[] fib = new int[20];
+            fib[0] = 0;
+            fib[1] = 1;
+
+            for (int i = 2; i < 20; i++)
+            {
+                fib[i] = fib[i - 1] + fib[i - 2];
+            }
+
+            // Montar o texto da sequência
+            string sequencia = "Série de Fibonacci (20 termos):\n";
+            for (int i = 0; i < 20; i++)
+            {
+                sequencia += fib[i] + " ";
+            }
+
+            // Exibir no label
+            lblResultado.Text += sequencia;
+
+            // Adicionar o label no formulário
+            this.Controls.Add(lblResultado);
+
+
+
+257; 180
